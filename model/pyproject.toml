@@ -1,0 +1,33 @@
+[project]
+name = "mr-quantify"
+version = "0.1.0"
+description = "MR-Quantify AI POC: U-Net segmentation on CAMUS for the MR-Quantify thesis"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "monai>=1.3",
+    "nibabel>=5.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "opencv-python>=4.9",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "tensorboard>=2.16",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "jupyter>=1.0",
+    "ipywidgets>=8.1",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

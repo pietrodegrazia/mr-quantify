@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Datasets (download separately — see dataset/README.md)
+/dataset/CAMUS_public/
+/dataset/EchoNet-Dynamic/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+
+# Training artifacts
+model/outputs/checkpoints/
+model/outputs/runs/
+model/outputs/figures/
+model/outputs/*.csv
+model/outputs/*.json
+*.pt
+*.pth
+*.ckpt
