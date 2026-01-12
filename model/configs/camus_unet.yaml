@@ -1,0 +1,36 @@
+data:
+  camus_root: ../../dataset/CAMUS_public
+  view: 4CH
+  frames: [ED, ES]
+  image_size: 512
+  num_classes: 4
+
+model:
+  channels: [32, 64, 128, 256, 512]
+  strides: [2, 2, 2, 2]
+  num_res_units: 2
+  dropout: 0.1
+
+train:
+  epochs: 100
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: cosine
+  device: mps
+  num_workers: 2
+  augmentation:
+    rotation_deg: 10
+    zoom_range: [0.9, 1.1]
+    brightness: 0.1
+
+loss:
+  dice_weight: 1.0
+  ce_weight: 1.0
+  include_background_in_dice: false
+
+logging:
+  output_dir: outputs
+  run_name: camus_unet_4ch
+  log_every_n_steps: 20
+  save_best_metric: mean_dice
