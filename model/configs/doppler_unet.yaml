@@ -1,0 +1,30 @@
+# Stage-2 (Doppler jet) configuration.
+# Architecture and hyper-parameters mirror the mitral-ai-tcc POC so the
+# reference checkpoint (outputs/checkpoints/doppler_poc_reference.pt) can be
+# loaded as-is via --reference-checkpoint, while new runs land in the standard
+# outputs/checkpoints/<run_name>_<timestamp>/ layout.
+data:
+  annotated_dir: ../../dataset/doppler/annotated
+  test_dir: ../../dataset/doppler/test
+  image_size: 512
+
+model:
+  in_channels: 3
+  channels: [16, 32, 64, 128]
+  strides: [2, 2, 2]
+  num_res_units: 0
+
+train:
+  epochs: 30
+  batch_size: 1
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  device: mps
+  # Set to a path (relative to this config) to warm-start training from a
+  # bare-state-dict checkpoint such as outputs/checkpoints/doppler_poc_reference.pt.
+  # Use null to train from scratch like the POC did.
+  init_from: null
+
+logging:
+  output_dir: outputs
+  run_name: doppler_jet
