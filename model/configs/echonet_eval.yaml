@@ -1,0 +1,13 @@
+# Settings for cross-dataset evaluation on EchoNet-Dynamic.
+# Inference uses the image_size + model definition stored inside the
+# Stage 1 CAMUS checkpoint; these knobs only control the EchoNet side.
+data:
+  echonet_root: ../../dataset/EchoNet-Dynamic
+  splits: [TEST]
+
+inference:
+  batch_size: 8
+  num_figures: 8
+
+# Checkpoint to evaluate — relative to model/ (override with --checkpoint).
+checkpoint: outputs/checkpoints/camus_unet_4ch_20260428_155240/best.pt
